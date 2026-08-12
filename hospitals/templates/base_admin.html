@@ -1,0 +1,128 @@
+{% load static %}<!DOCTYPE html>
+{% comment %}
+The shell for every staff-only page: fixed green sidebar on the left, sticky
+top bar, and a content area that each page fills via {% block content %}.
+{% endcomment %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} · IFZA Care</title>
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23348c3a'/><path d='M42 20h16v22h22v16H58v22H42V58H20V42h22z' fill='white'/></svg>">
+</head>
+<body class="admin">
+{% include 'partials/icons.html' %}
+
+{% with current=request.resolver_match.url_name %}
+<aside class="sidebar" data-sidebar>
+  <a class="sidebar__brand" href="{% url 'admin_home' %}">
+    <span class="brand__mark"><svg class="icon"><use href="#i-cross"></use></svg></span>
+    IFZA Care
+  </a>
+
+  <nav class="sidebar__nav">
+    <div class="sidebar__group">
+      <div class="sidebar__label">Overview</div>
+      <a class="sidebar__link {% if current == 'admin_home' %}is-active{% endif %}" href="{% url 'admin_home' %}">
+        <svg class="icon"><use href="#i-grid"></use></svg> Dashboard
+      </a>
+    </div>
+
+    <div class="sidebar__group">
+      <div class="sidebar__label">Doctors</div>
+      <a class="sidebar__link {% if current == 'view_doctor' or current == 'edit_doctor' %}is-active{% endif %}" href="{% url 'view_doctor' %}">
+        <svg class="icon"><use href="#i-stethoscope"></use></svg> All Doctors
+      </a>
+      <a class="sidebar__link {% if current == 'add_doctor' %}is-active{% endif %}" href="{% url 'add_doctor' %}">
+        <svg class="icon"><use href="#i-user-plus"></use></svg> Add Doctor
+      </a>
+    </div>
+
+    <div class="sidebar__group">
+      <div class="sidebar__label">Patients</div>
+      <a class="sidebar__link {% if current == 'view_patient' or current == 'edit_patient' %}is-active{% endif %}" href="{% url 'view_patient' %}">
+        <svg class="icon"><use href="#i-users"></use></svg> All Patients
+      </a>
+      <a class="sidebar__link {% if current == 'add_patient' %}is-active{% endif %}" href="{% url 'add_patient' %}">
+        <svg class="icon"><use href="#i-user-plus"></use></svg> Register Patient
+      </a>
+    </div>
+
+    <div class="sidebar__group">
+      <div class="sidebar__label">Appointments</div>
+      <a class="sidebar__link {% if current == 'view_appointment' or current == 'edit_appointment' %}is-active{% endif %}" href="{% url 'view_appointment' %}">
+        <svg class="icon"><use href="#i-calendar"></use></svg> All Appointments
+      </a>
+      <a class="sidebar__link {% if current == 'add_appointment' %}is-active{% endif %}" href="{% url 'add_appointment' %}">
+        <svg class="icon"><use href="#i-calendar-plus"></use></svg> Book Appointment
+      </a>
+    </div>
+
+    <div class="sidebar__group">
+      <div class="sidebar__label">Enquiries</div>
+      <a class="sidebar__link {% if current == 'unread_queries' or current == 'view_queries' %}is-active{% endif %}" href="{% url 'unread_queries' %}">
+        <svg class="icon"><use href="#i-inbox"></use></svg> Unread
+        {% if unread_message_count %}<span class="count-pill">{{ unread_message_count }}</span>{% endif %}
+      </a>
+      <a class="sidebar__link {% if current == 'read_queries' %}is-active{% endif %}" href="{% url 'read_queries' %}">
+        <svg class="icon"><use href="#i-mail-open"></use></svg> Read
+      </a>
+    </div>
+
+    <div class="sidebar__group">
+      <div class="sidebar__label">Site</div>
+      <a class="sidebar__link" href="{% url 'index' %}">
+        <svg class="icon"><use href="#i-home"></use></svg> View Public Site
+      </a>
+      <a class="sidebar__link" href="/django-admin/">
+        <svg class="icon"><use href="#i-shield"></use></svg> Django Admin
+      </a>
+    </div>
+  </nav>
+
+  <div class="sidebar__footer">
+    Signed in as <strong style="color:#fff">{{ user.get_username }}</strong>
+  </div>
+</aside>
+{% endwith %}
+
+<div class="backdrop" data-backdrop></div>
+
+<div class="admin__main">
+  <header class="admin__topbar">
+    <div class="cluster">
+      <button class="btn btn--ghost btn--icon sidebar-toggle" type="button"
+              data-sidebar-toggle aria-expanded="false" aria-label="Toggle navigation">
+        <svg class="icon icon--lg"><use href="#i-menu"></use></svg>
+      </button>
+      <div>
+        <span class="admin__crumb">IFZA Care · Staff</span>
+        <h1 class="admin__title">{% block heading %}Dashboard{% endblock %}</h1>
+      </div>
+    </div>
+
+    <div class="cluster">
+      <span class="user-chip">
+        {{ user.get_username }}
+        <span class="avatar avatar--sm">{{ user.get_username|slice:":1"|upper }}</span>
+      </span>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button class="btn btn--ghost btn--sm" type="submit">
+          <svg class="icon"><use href="#i-logout"></use></svg> Sign out
+        </button>
+      </form>
+    </div>
+  </header>
+
+  {% include 'partials/toasts.html' %}
+
+  <div class="admin__content">
+    {% block content %}{% endblock %}
+  </div>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

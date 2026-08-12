@@ -1,0 +1,61 @@
+{% extends 'base_public.html' %}
+
+{% block title %}Our Doctors — IFZA Care Hospital{% endblock %}
+
+{% block body %}
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow"><svg class="icon"><use href="#i-stethoscope"></use></svg> Our team</span>
+    <h1>Doctors currently seeing patients</h1>
+    <p class="lead">Search by name or by speciality to find the right person.</p>
+
+    <form class="searchbar" method="get" style="margin-top:1.5rem;max-width:520px">
+      <div class="searchbar__field">
+        <svg class="icon"><use href="#i-search"></use></svg>
+        <input class="field__input" type="search" name="q" value="{{ query }}"
+               placeholder="e.g. Cardiologist, or a doctor's name" aria-label="Search doctors">
+      </div>
+      <button class="btn btn--primary" type="submit">Search</button>
+      {% if query %}<a class="btn btn--ghost" href="{% url 'public_doctors' %}">Clear</a>{% endif %}
+    </form>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {% if doctors %}
+      <p class="text-muted text-small" style="margin-bottom:1.5rem">
+        {{ doctors|length }} doctor{{ doctors|length|pluralize }}
+        {% if query %}matching “{{ query }}”{% endif %}
+      </p>
+      <div class="grid grid--4">
+        {% for doctor in doctors %}
+          <article class="doc-card">
+            <div class="avatar">{{ doctor.name|slice:":1"|upper }}</div>
+            <h3 style="font-size:1.02rem;margin-bottom:.2rem">Dr. {{ doctor.name }}</h3>
+            <p class="text-muted text-small" style="margin-bottom:.85rem">{{ doctor.specialization }}</p>
+            <span class="badge badge--green">
+              <svg class="icon"><use href="#i-check"></use></svg> Available
+            </span>
+            {% if doctor.consultation_fee %}
+              <p class="text-small text-muted" style="margin-top:.85rem">
+                Consultation ₹{{ doctor.consultation_fee|floatformat:0 }}
+              </p>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="card empty">
+        <span class="empty__icon"><svg class="icon icon--lg"><use href="#i-search"></use></svg></span>
+        <h3>No doctors found</h3>
+        <p>
+          {% if query %}Nothing matched “{{ query }}”. Try a different word.
+          {% else %}No doctors have been added yet. Staff can add them from the dashboard.{% endif %}
+        </p>
+        {% if query %}<a class="btn btn--secondary btn--sm" href="{% url 'public_doctors' %}" style="margin-top:1rem">Show everyone</a>{% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

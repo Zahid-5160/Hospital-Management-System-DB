@@ -1,0 +1,13 @@
+{% comment %}
+Draws one form field: its label, the input itself, any help text and any
+error message. Used as {% include 'partials/field.html' with field=form.name %}
+so all inputs across the whole site look and behave identically.
+{% endcomment %}
+<div class="field {% if field.errors %}field--invalid{% endif %} {% if wide %}field--full{% endif %}">
+  <label class="field__label" for="{{ field.id_for_label }}">
+    {{ field.label }}{% if field.field.required %}<span class="req">*</span>{% endif %}
+  </label>
+  {{ field }}
+  {% if field.help_text %}<span class="field__help">{{ field.help_text }}</span>{% endif %}
+  {% for error in field.errors %}<span class="field__error">{{ error }}</span>{% endfor %}
+</div>

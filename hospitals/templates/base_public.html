@@ -1,0 +1,104 @@
+{% load static %}<!DOCTYPE html>
+{% comment %}
+The shell for every page a visitor sees. Individual pages "extend" this file
+and fill in the {% block %} holes, so the header, footer and styling are
+written once instead of sixteen times.
+{% endcomment %}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}IFZA Care Hospital — appointments, doctors and patient records in one calm, simple place.{% endblock %}">
+  <title>{% block title %}IFZA Care Hospital{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23348c3a'/><path d='M42 20h16v22h22v16H58v22H42V58H20V42h22z' fill='white'/></svg>">
+</head>
+<body>
+{% include 'partials/icons.html' %}
+
+<div class="page-wrap">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="{% url 'index' %}">
+        <span class="brand__mark"><svg class="icon"><use href="#i-cross"></use></svg></span>
+        <span>
+          IFZA Care
+          <span class="brand__sub">Hospital Management</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle menu">
+        <svg class="icon icon--lg"><use href="#i-menu"></use></svg>
+      </button>
+
+      {% with current=request.resolver_match.url_name %}
+      <nav class="nav" data-nav>
+        <a class="nav__link {% if current == 'index' %}is-active{% endif %}" href="{% url 'index' %}">
+          <svg class="icon"><use href="#i-home"></use></svg> Home
+        </a>
+        <a class="nav__link {% if current == 'public_doctors' %}is-active{% endif %}" href="{% url 'public_doctors' %}">
+          <svg class="icon"><use href="#i-stethoscope"></use></svg> Doctors
+        </a>
+        <a class="nav__link {% if current == 'about' %}is-active{% endif %}" href="{% url 'about' %}">
+          <svg class="icon"><use href="#i-info"></use></svg> About
+        </a>
+        <a class="nav__link {% if current == 'contact' %}is-active{% endif %}" href="{% url 'contact' %}">
+          <svg class="icon"><use href="#i-mail"></use></svg> Contact
+        </a>
+        {% if user.is_authenticated and user.is_staff %}
+          <a class="btn btn--primary btn--sm" href="{% url 'admin_home' %}">
+            <svg class="icon"><use href="#i-grid"></use></svg> Dashboard
+          </a>
+        {% else %}
+          <a class="btn btn--primary btn--sm" href="{% url 'login' %}">
+            <svg class="icon"><use href="#i-login"></use></svg> Staff Login
+          </a>
+        {% endif %}
+      </nav>
+      {% endwith %}
+    </div>
+  </header>
+
+  {% include 'partials/toasts.html' %}
+
+  <main>{% block body %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <h4>IFZA Care Hospital</h4>
+          <p style="max-width:38ch;font-size:.92rem">
+            A teaching project that shows how a real hospital records system is
+            put together — doctors, patients, appointments and enquiries.
+          </p>
+        </div>
+        <div>
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'public_doctors' %}">Our Doctors</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'contact' %}">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Reach us</h4>
+          <ul>
+            <li><svg class="icon"><use href="#i-pin"></use></svg> B Sector, Indrapuri, Bhopal</li>
+            <li><svg class="icon"><use href="#i-phone"></use></svg> +91 86027 68216</li>
+            <li><svg class="icon"><use href="#i-mail"></use></svg> care@ifza.example</li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <span>&copy; {% now "Y" %} IFZA Care Hospital. Demo project — not a real clinic.</span>
+        <span>Built with Django</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

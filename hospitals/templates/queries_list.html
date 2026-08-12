@@ -1,0 +1,101 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}{{ box|title }} enquiries{% endblock %}
+{% block heading %}Enquiries{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>{% if box == 'unread' %}Unread enquiries{% else %}Read enquiries{% endif %}</h2>
+    <p>
+      {{ page.paginator.count }} message{{ page.paginator.count|pluralize }}
+      {% if box == 'unread' %}waiting for a reply{% else %}already opened{% endif %}.
+    </p>
+  </div>
+  <div class="tabs">
+    <a class="tab {% if box == 'unread' %}is-active{% endif %}" href="{% url 'unread_queries' %}">
+      Unread{% if unread_message_count %} ({{ unread_message_count }}){% endif %}
+    </a>
+    <a class="tab {% if box == 'read' %}is-active{% endif %}" href="{% url 'read_queries' %}">Read</a>
+  </div>
+</div>
+
+{% if page.object_list %}
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>From</th>
+          <th>Subject</th>
+          <th>Contact</th>
+          <th>Received</th>
+          <th style="text-align:right">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in page.object_list %}
+          <tr>
+            <td>
+              <div class="person">
+                <span class="avatar avatar--sm">{{ c.name|slice:":1"|upper }}</span>
+                <div>
+                  <div class="person__name">{{ c.name }}</div>
+                  <div class="person__meta">{{ c.email }}</div>
+                </div>
+              </div>
+            </td>
+            <td>
+              <div class="person__name">{{ c.subject }}</div>
+              <div class="person__meta">{{ c.message|truncatechars:52 }}</div>
+            </td>
+            <td class="mono">{{ c.contact|default:"—" }}</td>
+            <td class="mono text-small">{{ c.msgdate|date:"d M Y" }}</td>
+            <td>
+              <div class="table__actions">
+                <a class="btn btn--secondary btn--sm" href="{% url 'view_queries' c.id %}">
+                  <svg class="icon"><use href="#i-mail-open"></use></svg> Read
+                </a>
+                {% if box == 'read' %}
+                  <form method="post" action="{% url 'mark_query_unread' c.id %}">
+                    {% csrf_token %}
+                    <button class="btn btn--ghost btn--sm" type="submit" title="Move back to unread">
+                      <svg class="icon"><use href="#i-inbox"></use></svg>
+                    </button>
+                  </form>
+                {% endif %}
+                <form method="post" action="{% url 'delete_query' c.id %}"
+                      data-confirm="Delete this message from {{ c.name }}? This cannot be undone.">
+                  {% csrf_token %}
+                  <button class="btn btn--danger btn--sm" type="submit" title="Delete message">
+                    <svg class="icon"><use href="#i-trash"></use></svg>
+                  </button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% include 'partials/pagination.html' %}
+{% else %}
+  <div class="card empty">
+    <span class="empty__icon">
+      <svg class="icon icon--lg">
+        <use href="{% if box == 'unread' %}#i-check{% else %}#i-mail-open{% endif %}"></use>
+      </svg>
+    </span>
+    <h3>
+      {% if box == 'unread' %}Inbox zero{% else %}Nothing read yet{% endif %}
+    </h3>
+    <p>
+      {% if box == 'unread' %}
+        Every enquiry has been opened. Nice work.
+      {% else %}
+        Messages appear here once you have opened them.
+      {% endif %}
+    </p>
+  </div>
+{% endif %}
+{% endblock %}

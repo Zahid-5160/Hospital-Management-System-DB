@@ -179,3 +179,8 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Local backup of the pre-rewrite templates (git history preserves them anyway)
+_legacy_ui/
+
+# Editor
+.idea/

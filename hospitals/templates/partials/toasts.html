@@ -1,0 +1,20 @@
+{% comment %}
+Renders the one-off notifications Django's `messages` framework queued up
+(for example "Dr. Anita Sharma has been added"). They disappear on their own.
+{% endcomment %}
+{% if messages %}
+<div class="toasts" role="status" aria-live="polite">
+  {% for message in messages %}
+    <div class="toast {{ message.tags }}" data-toast>
+      <svg class="icon toast__icon">
+        {% if 'success' in message.tags %}<use href="#i-check-circle"></use>
+        {% elif 'error' in message.tags %}<use href="#i-x-circle"></use>
+        {% elif 'warning' in message.tags %}<use href="#i-alert"></use>
+        {% else %}<use href="#i-info"></use>{% endif %}
+      </svg>
+      <div class="toast__body">{{ message }}</div>
+      <button class="toast__close" type="button" data-toast-close aria-label="Dismiss">&times;</button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

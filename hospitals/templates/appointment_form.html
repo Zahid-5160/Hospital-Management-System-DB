@@ -1,0 +1,60 @@
+{% extends 'base_admin.html' %}
+
+{% block title %}{% if mode == 'edit' %}Edit appointment{% else %}Book appointment{% endif %}{% endblock %}
+{% block heading %}{% if mode == 'edit' %}Edit appointment{% else %}Book appointment{% endif %}{% endblock %}
+
+{% block content %}
+<div class="page-head">
+  <div>
+    <h2>{% if mode == 'edit' %}Editing appointment #{{ appointment.id }}{% else %}Book a new appointment{% endif %}</h2>
+    <p>One doctor cannot be booked twice in the same slot — the form will stop you.</p>
+  </div>
+  <a class="btn btn--ghost btn--sm" href="{% url 'view_appointment' %}">
+    <svg class="icon"><use href="#i-arrow-left"></use></svg> Back to appointments
+  </a>
+</div>
+
+<div class="card card--pad-lg" style="max-width:820px">
+  {% if form.non_field_errors %}
+    <div class="alert">
+      <svg class="icon"><use href="#i-alert"></use></svg>
+      <div>
+        {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <form method="post" novalidate>
+    {% csrf_token %}
+    <div class="form-grid">
+      {% include 'partials/field.html' with field=form.doctor %}
+      {% include 'partials/field.html' with field=form.patient %}
+      {% include 'partials/field.html' with field=form.date %}
+      {% include 'partials/field.html' with field=form.time %}
+      {% include 'partials/field.html' with field=form.reason wide=True %}
+      {% include 'partials/field.html' with field=form.status %}
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn--primary" type="submit">
+        <svg class="icon"><use href="#i-check"></use></svg>
+        {% if mode == 'edit' %}Save changes{% else %}Book appointment{% endif %}
+      </button>
+      <a class="btn btn--ghost" href="{% url 'view_appointment' %}">Cancel</a>
+    </div>
+  </form>
+</div>
+
+<div class="card" style="max-width:820px;background:var(--green-50);border-color:var(--green-200)">
+  <div class="cluster" style="align-items:flex-start;gap:.8rem;flex-wrap:nowrap">
+    <svg class="icon icon--lg" style="color:var(--green-600);flex:none"><use href="#i-info"></use></svg>
+    <div>
+      <strong>Only available doctors appear in the list.</strong>
+      <p class="text-small text-muted" style="margin:.25rem 0 0">
+        If somebody is missing, open their record under Doctors and tick
+        “Is available”. Cancelled appointments release their slot automatically.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

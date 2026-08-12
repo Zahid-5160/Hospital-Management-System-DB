@@ -1,71 +1,82 @@
-{% extends 'navigation.html' %}
-{% load static %}
+{% extends 'base_public.html' %}
+
+{% block title %}About — IFZA Care Hospital{% endblock %}
+
 {% block body %}
+<section class="page-banner">
+  <div class="container">
+    <span class="eyebrow"><svg class="icon"><use href="#i-building"></use></svg> About us</span>
+    <h1>A hospital runs on its records</h1>
+    <p class="lead">
+      Behind every appointment is a list somebody has to keep accurate.
+      This system is that list — kept for you, checked as you type.
+    </p>
+  </div>
+</section>
 
-<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<section class="section">
+  <div class="container">
+    <div class="grid grid--2" style="gap:2rem">
+      <div class="card card--pad-lg">
+        <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-heart"></use></svg></span>
+        <h3>What a hospital does</h3>
+        <p class="text-muted">
+          A hospital is where somebody goes to be treated when they are unwell or injured.
+          Some people stay overnight; many are seen and sent home the same day.
+          Doctors, nurses, cleaners and clerks all keep the place running.
+        </p>
+      </div>
 
-<section id="about">
-		<div class="container mt-5">
-			<div class="row">
-				<div class="col-sm-6">
-					<div class="section-title">
-						<div class="section-subtitle">About Us</div>
-						<h2 class="section-main-title">
-							All About <strong>Hospitals</strong>
-						</h2>
-					</div>
+      <div class="card card--pad-lg">
+        <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-clipboard"></use></svg></span>
+        <h3>Why the paperwork matters</h3>
+        <p class="text-muted">
+          The wrong phone number means a missed appointment. Two bookings in one slot
+          means somebody waits an hour. Good records are not admin for its own sake —
+          they are the difference between a calm day and a chaotic one.
+        </p>
+      </div>
+    </div>
 
-					<div class="about-item">
-						<p>A hospital is a place where a person goes to be healed when he or
-							she is sick or injured. Hospitals also treat people who do not stay
-							overnight, called outpatients. Doctors and nurses work at hospitals.
-							Doctors make use of advanced medical technology to heal patients.</p>
-					</div>
-				</div>
+    <div class="card card--pad-lg" style="margin-top:2rem">
+      <h2 style="margin-bottom:1.5rem">Who does what here</h2>
+      <div class="grid grid--3">
+        <div>
+          <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-stethoscope"></use></svg></span>
+          <h4>Doctors</h4>
+          <p class="text-muted text-small">
+            Diagnose and treat patients. Each one has a speciality — the part of
+            medicine they trained in, such as cardiology (the heart) or paediatrics (children).
+          </p>
+        </div>
+        <div>
+          <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-users"></use></svg></span>
+          <h4>Nurses</h4>
+          <p class="text-muted text-small">
+            Care for patients day to day, give medication, watch for changes, and are
+            usually the people a patient speaks to most.
+          </p>
+        </div>
+        <div>
+          <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-ambulance"></use></svg></span>
+          <h4>Support staff</h4>
+          <p class="text-muted text-small">
+            Cleaners, porters, drivers and front-desk clerks. A hospital stops working
+            without them just as fast as it does without doctors.
+          </p>
+        </div>
+      </div>
+    </div>
 
-				<div class="col-sm-4 offset-sm-2">
-				 <div class="about-box">
-				   <img src="{% static 'images/about-1.jpg' %}">
-				 </div>
-				</div>
-            </div>
-
-			<div class="row mt-5">
-				<div class="col-sm-4">
-				 <div class="about-boxx">
-				   <img src="{% static 'images/about1.jpg' %}">
-				 </div>
-				</div>
-				<div class="col-sm-6 offset-sm-2">
-				<div class="about-item mt-5">
-					<h4><span style="color:red">All About</span> <span style="color:green"><b>Doctor & Nourse</b></span></h4>
-						<p>Doctors and Nurses may refer to a children's game of imaginative
-							role-playing where medical profession roles are adopted and acted out.
-						A nurse is a person who is trained to give care to people who are sick or injured.
-							Nurses work with doctors and other health care workers to make patients.</p>
-					</div>
-				</div>
-			</div>
-
-            <div class="row mt-5">
-				<div class="col-sm-6">
-				<div class="about-item mt-5">
-					<h4><span style="color:green">All About</span> <span style="color:blue"><b>Sweeper</b></span></h4>
-						<p>A Hospital cleaner a cleaning operative is a type of industrial or
-							domestic worker who cleans homes,commercial premises and also clean
-							the Hospital Plateform.A cleaner is someone who takes
-							away garbage and cleans surfaces. Cleaners sometimes repair things,
-							and maintain their equipment in good working.</p>
-					</div>
-				</div>
-
-				<div class="col-sm-4 offset-sm-2">
-				 <div class="about-box">
-				   <img src="{% static 'images/about2.jpg' %}">
-				 </div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-{% endblock%}
+    <div class="card card--pad-lg" style="margin-top:2rem;background:var(--green-50);border-color:var(--green-200)">
+      <span class="eyebrow"><svg class="icon"><use href="#i-info"></use></svg> Note</span>
+      <h3>This is a learning project</h3>
+      <p class="text-muted" style="margin:0">
+        IFZA Care is not a real hospital. It is a demonstration of how a records
+        system is built with Django — safe to click around in, and safe to break.
+        The full explanation of how it works lives in the project's README file.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

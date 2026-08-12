@@ -1,53 +1,143 @@
-{% extends 'navigation.html' %}
-{% load static %}
+{% extends 'base_public.html' %}
+
+{% block title %}IFZA Care Hospital — calm, organised care{% endblock %}
+
 {% block body %}
+<section class="hero">
+  <div class="container hero__inner">
+    <div>
+      <span class="eyebrow"><svg class="icon"><use href="#i-sparkles"></use></svg> Hospital Management System</span>
+      <h1>Everything your hospital<br>remembers, in <em>one calm place</em>.</h1>
+      <p class="lead">
+        Doctors, patients, appointments and enquiries — recorded once, found instantly,
+        and never lost in a paper file again.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{% url 'public_doctors' %}">
+          <svg class="icon"><use href="#i-stethoscope"></use></svg> Meet our doctors
+        </a>
+        <a class="btn btn--secondary" href="{% url 'contact' %}">
+          <svg class="icon"><use href="#i-mail"></use></svg> Send an enquiry
+        </a>
+      </div>
+    </div>
 
-<head>
-  <style media="screen">
-    .jumbotron {
-      width : 100;
-      height : 550px;
-      background-image: url('{% static "images/h3.jpg" %}');
-      background-size: cover;
-      background-repeat: no-repeat;
-    }
+    <div class="vitals">
+      {% comment %}
+        pathLength="340" tells the browser to treat this path as exactly 340 units
+        long, so the dash animation below traces it once cleanly end to end.
+        (Django's {# #} comment is single-line only — multi-line needs this tag.)
+      {% endcomment %}
+      <svg class="pulse-line" viewBox="0 0 340 54" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="340"
+              d="M0 30h48l10-18 12 34 11-24 10 8h30l9-14 13 26 10-18 9 6h40l11-20 12 36 10-22 10 6h95"/>
+      </svg>
+      <div class="vitals__row">
+        <span class="vitals__icon"><svg class="icon"><use href="#i-stethoscope"></use></svg></span>
+        <div>
+          <div class="vitals__label">Doctors on duty</div>
+          <div class="vitals__value mono">{{ doctor_count }}</div>
+        </div>
+      </div>
+      <div class="vitals__row">
+        <span class="vitals__icon"><svg class="icon"><use href="#i-users"></use></svg></span>
+        <div>
+          <div class="vitals__label">Patients registered</div>
+          <div class="vitals__value mono">{{ patient_count }}</div>
+        </div>
+      </div>
+      <div class="vitals__row">
+        <span class="vitals__icon"><svg class="icon"><use href="#i-calendar"></use></svg></span>
+        <div>
+          <div class="vitals__label">Appointments handled</div>
+          <div class="vitals__value mono">{{ appointment_count }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    .jumbotron h5,
-    h3 {
-      text-align: center;
-    }
+<section class="section">
+  <div class="container">
+    <div class="text-center" style="max-width:60ch;margin-inline:auto">
+      <span class="eyebrow"><svg class="icon"><use href="#i-heart"></use></svg> What it does</span>
+      <h2>Four everyday jobs, done properly</h2>
+      <p class="lead" style="margin-inline:auto">
+        Nothing clever or complicated — just the four things a hospital front desk
+        does all day, made quick and hard to get wrong.
+      </p>
+    </div>
 
+    <div class="grid grid--4" style="margin-top:2.75rem">
+      <article class="feature">
+        <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-stethoscope"></use></svg></span>
+        <h3>Keep a doctor list</h3>
+        <p>Names, specialities, fees and phone numbers — with a switch to hide anyone who is off duty.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-users"></use></svg></span>
+        <h3>Register patients</h3>
+        <p>Age, blood group, address and contact details, saved once and searchable forever.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-calendar-plus"></use></svg></span>
+        <h3>Book appointments</h3>
+        <p>Pick a doctor, a patient and a time. Two bookings can never land in the same slot.</p>
+      </article>
+      <article class="feature">
+        <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-inbox"></use></svg></span>
+        <h3>Answer enquiries</h3>
+        <p>Messages from this website land in a tidy inbox with read and unread trays.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    .alert {
-      margin: 0px;
-    }
+{% if specialities %}
+<section class="section section--tint">
+  <div class="container">
+    <div class="cluster cluster--between" style="margin-bottom:1.75rem">
+      <div>
+        <span class="eyebrow"><svg class="icon"><use href="#i-award"></use></svg> Departments</span>
+        <h2 style="margin:0">What we treat</h2>
+      </div>
+      <a class="btn btn--secondary btn--sm" href="{% url 'public_doctors' %}">
+        See all doctors <svg class="icon"><use href="#i-arrow-right"></use></svg>
+      </a>
+    </div>
 
-    .glow {
-      font-size: 50px;
-      color: black;
-      margin-right : 5px;
-      text-align: center;
-      -webkit-animation: glow 1s ease-in-out infinite alternate;
-      -moz-animation: glow 1s ease-in-out infinite alternate;
-      animation: glow 1s ease-in-out infinite alternate;
-    }
+    <div class="grid grid--3">
+      {% for item in specialities %}
+        <a class="feature" href="{% url 'public_doctors' %}?q={{ item.specialization|urlencode }}">
+          <span class="feature__icon"><svg class="icon icon--lg"><use href="#i-clipboard"></use></svg></span>
+          <h3>{{ item.specialization }}</h3>
+          <p>{{ item.total }} doctor{{ item.total|pluralize }} available</p>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 
-    @-webkit-keyframes glow {
-      from {
-        text-shadow: 0 0 10px #eeeeee, 0 0 20px #000000, 0 0 30px #000000, 0 0 40px #000000, 0 0 50px #9554b3, 0 0 60px #9554b3, 0 0 70px #9554b3;
-      }
-      to {
-        text-shadow: 0 0 20px #eeeeee, 0 0 30px #ff4da6, 0 0 40px #ff4da6, 0 0 50px #ff4da6, 0 0 60px #ff4da6, 0 0 70px #ff4da6, 0 0 80px #ff4da6;
-      }
-    }
-  </style>
-</head>
-<br>
-<br>
-
-<div class="jumbotron" style="margin-bottom: 0px;margin-top: 0px;">
-  <br><br>
-  <h5 class="display-3 glow">"A hospital alone shows what war is."</h5>
-  <br><br><br><br>
-</div>
-{% endblock%}
+<section class="section">
+  <div class="container">
+    <div class="card card--pad-lg" style="background:linear-gradient(150deg,var(--green-700),var(--green-900));border:0">
+      <div class="cluster cluster--between" style="gap:1.75rem">
+        <div style="max-width:52ch">
+          <h2 style="color:#fff">Need to speak to somebody?</h2>
+          <p style="color:var(--green-200);margin:0">
+            Send us a message and it arrives in the hospital's inbox straight away —
+            no email account or phone call needed.
+          </p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn--secondary" href="{% url 'contact' %}">
+            <svg class="icon"><use href="#i-mail"></use></svg> Contact us
+          </a>
+          <a class="btn btn--on-dark" href="{% url 'about' %}">About the hospital</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
