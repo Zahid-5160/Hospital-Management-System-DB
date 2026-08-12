@@ -27,18 +27,18 @@ DOCTORS = [
 ]
 
 PATIENTS = [
-    ("Ravi Kumar", "Male", 34, "O+", "12 Green Park, Bhopal"),
-    ("Sunita Devi", "Female", 51, "B+", "44 Indrapuri, Bhopal"),
-    ("Arjun Mehta", "Male", 8, "A+", "9 Shahpura, Bhopal"),
-    ("Kavita Joshi", "Female", 29, "AB+", "77 Kolar Road, Bhopal"),
-    ("Deepak Singh", "Male", 62, "O-", "3 Arera Colony, Bhopal"),
-    ("Neha Gupta", "Female", 41, "A-", "18 MP Nagar, Bhopal"),
-    ("Farhan Ali", "Male", 23, "B-", "56 New Market, Bhopal"),
-    ("Lakshmi Menon", "Female", 67, "AB-", "21 Habibganj, Bhopal"),
-    ("Rohit Chauhan", "Male", 15, "O+", "88 Ayodhya Bypass, Bhopal"),
-    ("Anjali Dubey", "Female", 37, "A+", "5 Bairagarh, Bhopal"),
-    ("Suresh Yadav", "Male", 45, "B+", "31 Govindpura, Bhopal"),
-    ("Pooja Saxena", "Female", 26, "O+", "64 Karond, Bhopal"),
+    ("Ravi Kumar", "Male", 34, "O+", "12 Indiranagar, Bangalore"),
+    ("Sunita Devi", "Female", 51, "B+", "44 Koramangala, Bangalore"),
+    ("Arjun Mehta", "Male", 8, "A+", "9 Jayanagar, Bangalore"),
+    ("Kavita Joshi", "Female", 29, "AB+", "77 Whitefield, Bangalore"),
+    ("Deepak Singh", "Male", 62, "O-", "3 HSR Layout, Bangalore"),
+    ("Neha Gupta", "Female", 41, "A-", "18 Malleswaram, Bangalore"),
+    ("Farhan Ali", "Male", 23, "B-", "56 Basavanagudi, Bangalore"),
+    ("Lakshmi Menon", "Female", 67, "AB-", "21 Rajajinagar, Bangalore"),
+    ("Rohit Chauhan", "Male", 15, "O+", "88 Marathahalli, Bangalore"),
+    ("Anjali Dubey", "Female", 37, "A+", "5 Banashankari, Bangalore"),
+    ("Suresh Yadav", "Male", 45, "B+", "31 JP Nagar, Bangalore"),
+    ("Pooja Saxena", "Female", 26, "O+", "64 Yelahanka, Bangalore"),
 ]
 
 REASONS = [
@@ -50,7 +50,7 @@ REASONS = [
 ENQUIRIES = [
     ("Ramesh Tiwari", "Visiting hours", "What are the visiting hours for the general ward on Sundays?"),
     ("Sophia D'Souza", "Insurance accepted?", "Do you accept cashless treatment under my health insurance policy?"),
-    ("Ajay Bhatt", "Ambulance service", "Is an ambulance available at night for the Kolar Road area?"),
+    ("Ajay Bhatt", "Ambulance service", "Is an ambulance available at night for the Whitefield area?"),
     ("Nusrat Khan", "Appointment change", "I need to move my appointment with Dr. Nair to next week. How do I do that?"),
     ("Gopal Reddy", "Health check package", "Could you send me the price list for the full body health check-up?"),
 ]
